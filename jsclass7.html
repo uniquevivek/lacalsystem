@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <script>
+
+        // reverse a number
+        let num = 12345
+        let rev = 0
+
+        while (num>0){
+            rem = num %10;
+            // console.log(rem);
+            rev = rev *10 +rem;
+            // console.log(rev);
+            num = Math.floor(num/10);
+            // console.log(num);
+        }
+
+        console.log(rev);
+
+        // armstrong no 
+
+
+        num = 153 ;
+        let sum = 0;
+        let camp = num;
+
+        if (num >= 100 && num<= 999){
+            while(num>0){
+                temp = num %10;
+                sum = sum +  temp ** 3;
+                num = Math.floor(num/10);
+            }
+            // console.log(sum);
+            // console.log(num);
+            if ( sum == camp ){
+                console.log("this is an armstrong no!")
+            } else {
+                console.log("this is not an armstrong no!")
+
+            }
+
+
+        }
+
+    </script>
+
+    
+</body>
+</html>

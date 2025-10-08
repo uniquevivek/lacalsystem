@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+  <form onsubmit="return validateForm()">
+    <label>Username:</label><br>
+    <input type="text" id="username"><br><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password1"><br><br>
+
+    <label>Confirm Password:</label><br>
+    <input type="password" id="password2"><br><br>
+
+    <label>Age:</label><br>
+    <input type="text" id="age"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm(){
+        let username = document.getElementById('username').value;
+        let email = document.getElementById('email').value;
+        let password1 = document.getElementById('password1').value;
+        let password2 = document.getElementById('password2').value;
+        let age = document.getElementById('age').value;
+        // alert(`${username}, ${email}, ${password1}, ${password2}, ${typeof(age)}`)
+        // alert(` ${typeof(age)}`)
+
+        if (username===""){
+            alert("Please enter username");
+            return false;
+        }
+        if (email === ""){
+            alert("Please enter email");
+            return false;
+        }
+        if (password1 === ""){
+            alert("Please enter Password");
+            return false;
+        }
+        if (password1 !== password2){
+            alert("Password do not match");
+            return false;
+        }
+        if (age===""){
+            alert("please enter a valid age")
+        }
+        alert("form submitted successfully");
+        return true;
+
+        
+    }
+  </script>
+</body>
+</html>

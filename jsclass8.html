@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #header {
+            height: 100px;
+            text-align: center;
+            padding: 30px;
+            font-size: 40px;
+        }
+        #content{
+            height: 300px;
+            background-color: dodgerblue;
+            font-size: 30px;
+        }
+        #header,#footer{
+            
+            height: 50px;
+            text-align: center;
+            background-color: cornflowerblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hello">
+        <h1  id="header" >Get element <span>data</span>  in DOM</h1>
+    </div>
+     <div class="hello">
+        <h1  id="header" >Get element <span>data</span>  in DOM</h1>
+    </div>
+    <div>
+        <p id ='content' >Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, est, ducimus fugit assumenda maxime ipsam
+            fugiat quas odit ullam totam consectetur nisi quod iste, mollitia nihil eum. Molestiae, molestias nisi.</p>
+    </div>
+    <div>
+        <h4 id='footer'> @ all copyright reserved. </h4>
+    </div>
+
+
+    <script>
+        // get data through id
+        let sample = document.getElementById('header').innerText;
+        let sample2 = document.getElementById('header').innerHTML;
+        // console.log(sample);
+        // console.log(sample2);
+        // set data through id 
+        const var1 = document.getElementById('header');
+        // var1.innerText = "DOM document object model";
+        var1.innerHTML = "<h3 style='color:red;'>DOM document object model  </h3>";
+
+
+        //  get data through class
+        let sample3 = document.getElementsByClassName('hello')[0];
+        console.log(sample3.innerText);
+        sample3.innerText = "helloWorld!";
+
+
+        // tagname
+        let sample4 = document.getElementsByTagName('div');
+
+        console.log(sample4[3].innerText);
+    </script>
+</body>
+
+</html>

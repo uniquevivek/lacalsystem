@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="name">
+
+    </div>
+    <div id="data">
+
+    </div>
+
+
+    <script>
+        let name = prompt("Enter your name: ");
+        let company = prompt("Enter your company name: ");
+        document.getElementById('name').innerHTML=`<h1 style="color:royalblue;font-size:50px;" >My name is : ${name}</h1>`;
+        document.getElementById('data').innerHTML=`<h1 style="color:royalblue;font-size:50px;">I'm a software developer at : ${company}</h1>`;
+    </script>
+</body>
+</html>

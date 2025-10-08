@@ -1,0 +1,48 @@
+<html>
+
+
+
+<body>
+    <h1> calculator </h1>
+
+
+
+    <script>
+
+        const sym = prompt('enter an opetration:(+, -, *, /): ');
+        const no1 = Number(prompt("Enter the first value: "));
+        const no2 = Number(prompt("Enter the second value: "));
+        let result;
+
+        switch (sym) {
+            case '+':
+                result = no1 + no2;
+                alert(result);
+                break;
+            case '-':
+                result = no1 - no2;
+                alert(result);
+                break;
+            case '*':
+                result = no1 * no2;
+                alert(result);
+                break;
+            case '/':
+                result = no1 / no2;
+                alert(result);
+                break;
+            default:
+                alert("Enter a valid symbol");
+                break;
+        }
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

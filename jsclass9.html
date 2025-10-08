@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Input</title>
+</head>
+<body>
+    <h2>login registration form</h2>
+
+
+    <form id="myForm" >
+        <label for="username">UserName : </label>
+        <input type="text" id="username" placeholder="Enter your name">
+        <label for="email">Email : </label>
+        <input type="email" placeholder="Enter your mail" id="email">
+        <label for="password">Password : </label>
+        <input type="password" id="password" placeholder="Enter your password">
+        <label for="cpassword">Confirm Password : </label>
+        <input type="password" id="cpassword" placeholder="Enter your password again">
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="result">
+
+    </div>
+
+
+    <script>
+        const form = document.getElementById('myForm');
+        const input = document.getElementById('username');
+        const email = document.getElementById('email');
+        const pass = document.getElementById('password');
+        const cpass = document.getElementById('cpassword');
+        const result = document.getElementById('result');
+
+        form.addEventListener('submit', function(event){
+            event.preventDefault(); // prevent page refresh  
+            // data get
+            let username = input.value;
+            let email_in = email.value;
+            let password = pass.value;
+            let cnfpass = cpass.value;// document.getElemetById('').value
+
+            if (password == cnfpass){
+                var passerror = '*****';
+            }
+            else{
+                var passerror = "Password not matched";
+            }
+            console.log(pass);
+            // data set 
+            result.innerHTML = `Hello, Your username : ${username},<br>
+             email: ${email_in} , <br>
+             Password Status:${passerror} `;
+
+
+            input.value='';
+            email.value='';
+            pass.value='';
+            cpass.value='';
+
+        });
+
+    </script>    
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin:40px;
+        }
+        #display1{
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-top:20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        button{
+            padding: 10px 20px;
+            background-color: #007bff;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        img{
+            max-width: 250px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <h2>New 7 Wonders of the World</h2>
+    <button id="taj"> Taj Mahal </button>
+    
+    <div id="display1">
+        <p id="display_taj">
+            Welcome This is about the New 7 Wonders of the World            
+        </p>
+    </div>
+
+    <script>
+        const btn1 = document.getElementById('taj');
+        const display_taj = document.getElementById('display_taj');
+        
+        btn1.addEventListener('click',() => {
+            display_taj.innerHTML = `<p>This mausoleum complex in Agra, India, is regarded as one of the world’s most iconic monuments and is perhaps the finest example of Mughal architecture. It was built by Emperor Shah Jahān (reigned 1628–58) to honor his wife Mumtāz Maḥal (“Chosen One of the Palace”), who died in 1631 giving birth to their 14th child. It took about 22 years and 20,000 workers to construct the complex, which includes an immense garden with a reflecting pool. The mausoleum is made of white marble that features semiprecious stones in geometric and floral patterns. Its majestic central dome is surrounded by four smaller domes. According to some reports, Shah Jahān wished to have his own mausoleum made out of black marble. However, he was deposed by one of his sons before any work began.</p><br>`;
+
+            const img = document.createElement("img");
+            img.src = 'images/Taj-Mahal-Agra-India.webp';
+            img.alt = 'Taj Mahal image';
+            display_taj.appendChild(img);
+            
+        });
+
+
+
+    </script>
+
+</body>
+</html>
