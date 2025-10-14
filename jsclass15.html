@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../../images/python.png" type="image/x-icon">
+    <title>Python</title>
+    <style>
+        .main{
+            background-color: lightblue;
+            width: auto;
+            height:100%;
+            padding: 10px;
+
+        }
+        .item{
+            font-size: 20px;
+            color:black;
+            text-align: center;
+            margin: 10px;
+        }
+        .item a {
+            text-decoration: none;
+            color:black;
+        }
+        .item a:hover{
+            color:rgb(255, 34, 34);
+        }
+        .head {
+            font-size: 40px;
+            font-weight: bold;
+        }
+        .footer .item{
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main">
+        <div class="item head">Python</div>
+        <div class="item">To Read official documentation: <a href="https://docs.python.org/3/" target="_blank" id="clickLink">click here!</a></div>
+    </div>
+    <div class="footer">
+        <div class="item">Total visitors: <span id="visitor">0</span></div>
+    </div>
+
+    <script>
+        const link = document.getElementById('clickLink');
+        const counter = document.getElementById("visitor");
+        // let count = 0;
+        let count = localStorage.getItem('clickCount') || 0;
+        counter.textContent = count;
+        link.addEventListener('click', function(event){
+            // event.preventDefault();// prevent page reload
+            count++;
+            counter.textContent=count;
+            localStorage.setItem('clickCount', count);
+        });
+
+    </script>
+
+</body>
+</html>

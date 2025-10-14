@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .slider {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider img {
+            width:100%;
+            height:auto;
+            display: none;
+            border-radius: 10px;
+        }
+        .slider img.active{
+            display: block;
+        }
+        .buttons{
+            margin-top: 10px
+        }
+        button{
+            padding: 8px 16px;
+            border: none;
+            background-color: #333;
+            color:white;
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slider">
+        <img src="https://picsum.photos/id/101/800/400" class="active" alt="img1">
+        <img src="https://picsum.photos/id/230/800/400" alt="img2">
+        <img src="https://picsum.photos/id/229/800/400" alt="img3">
+        <img src="https://picsum.photos/id/231/800/400" alt="img4">
+        <img src="https://picsum.photos/id/232/800/400" alt="img5">
+        <img src="https://picsum.photos/id/233/800/400" alt="img6">
+
+    </div>
+
+    <div class="buttons">
+        <button id="prev"> &lt;</button>
+        <button id="next"> &gt;</button>
+    </div>
+
+    <script>
+        const images = document.querySelectorAll(".slider img");
+        let current = 0;
+
+        function showImages(index){
+            //Hide all images
+            images.forEach(img=> img.classList.remove('active'));
+            //Show current image
+            images[index].classList.add('active');
+        }
+        document.getElementById('next').addEventListener('click', ()=>{
+            current++;
+            if(current>=images.length) current = 0;
+            showImages(current);
+        });
+
+        document.getElementById('prev').addEventListener('click', ()=>{
+            current--;
+            if(current<0) current = images.length -1;
+            showImages(current);
+        });
+
+
+
+
+    </script>
+</body>
+</html>
